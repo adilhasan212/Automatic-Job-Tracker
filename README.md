@@ -46,4 +46,4 @@ mvn test
 UI type check: `cd frontend && npm run typecheck`
 
 ## Configuration
-The database connection defaults to `localhost:5432/jobtracker` with user and password `jobtracker`. Override with `DB_URL`, `DB_USER`, `DB_PASSWORD`.
+Postgres is exposed on port **5433** (not the usual 5432), so it doesn't clash with a Postgres installed directly on your machine. The database connection defaults to `localhost:5433/jobtracker` with user and password `jobtracker`. Override with `DB_URL`, `DB_USER`, `DB_PASSWORD`.

@@ -2,7 +2,7 @@ spring:
   application:
     name: job-tracker
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/jobtracker}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/jobtracker}
     username: ${DB_USER:jobtracker}
     password: ${DB_PASSWORD:jobtracker}
   jpa:
