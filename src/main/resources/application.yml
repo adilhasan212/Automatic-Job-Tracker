@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: job-tracker
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jobtracker}
+    username: ${DB_USER:jobtracker}
+    password: ${DB_PASSWORD:jobtracker}
+  jpa:
+    # Flyway creates the tables; Hibernate only checks they match the entities.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  docker:
+    compose:
+      # Starts docker-compose.yml on app startup, leaves it running on shutdown.
+      lifecycle-management: start-only
+
+server:
+  port: 8080
