@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import GmailPanel from "@/components/GmailPanel";
 import { relativeTime } from "@/lib/format";
 import { sampleApplications } from "@/lib/sample";
 import { STATUSES, STATUS_BY_KEY, type Application, type ApplicationStatus } from "@/lib/types";
@@ -141,6 +142,8 @@ export default function Tracker() {
             </div>
             <span className="total">{total}</span>
           </div>
+
+          {!demo && <GmailPanel />}
 
           <div className="pill filters" role="group" aria-label="Filter by status">
             {[{ key: "ALL" as const, label: "All", color: undefined }, ...STATUSES].map((s) => (

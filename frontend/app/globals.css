@@ -254,3 +254,36 @@ button:focus-visible { outline: 2px solid rgba(255,255,255,.6); outline-offset: 
 }
 
 button { font-family: inherit; }
+
+/* Gmail connection row */
+.gmail { display: grid; gap: 8px; }
+.gmail-pill { gap: 18px; padding-right: 8px; }
+.gmail-pill .label { font-size: 14px; color: var(--muted); min-width: 64px; }
+.gmail-state { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.gmail-state .dot { background: var(--faint); }
+.gmail-state.on { color: var(--text); }
+.gmail-state.on .dot { background: var(--offer); box-shadow: 0 0 0 3px rgba(169,216,184,.15); }
+.gmail-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.gmail-hint { font-size: 12px; color: var(--faint); padding-right: 14px; }
+
+.chip {
+  display: inline-flex; align-items: center; height: 38px; padding: 0 16px;
+  font: inherit; font-size: 13px; text-decoration: none; white-space: nowrap;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease), opacity .2s;
+}
+.chip.primary { background: #f4f4f2; color: #111; border-color: transparent; }
+.chip.primary:hover { background: #fff; }
+.chip.ghost { background: transparent; color: var(--muted); }
+.chip.ghost:hover { color: var(--text); border-color: var(--line-hi); }
+.chip:disabled { opacity: .55; cursor: default; }
+
+.gmail-note { padding: 0 22px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.gmail-note.ok::before { content: "●"; color: var(--offer); margin-right: 8px; font-size: 9px; vertical-align: 2px; }
+.gmail-note.warn::before { content: "●"; color: var(--interview); margin-right: 8px; font-size: 9px; vertical-align: 2px; }
+
+@media (max-width: 560px) {
+  .gmail-pill { gap: 12px; }
+  .gmail-pill .label { min-width: 0; }
+  .chip { padding: 0 12px; }
+}

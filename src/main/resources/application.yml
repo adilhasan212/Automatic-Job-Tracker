@@ -19,3 +19,16 @@ spring:
 
 server:
   port: 8080
+
+gmail:
+  # OAuth client downloaded from Google Cloud Console. Never commit it.
+  credentials-file: ${GMAIL_CREDENTIALS_FILE:credentials.json}
+  # Where the Gmail access/refresh token is stored after you connect. Never commit it.
+  tokens-dir: ${GMAIL_TOKENS_DIR:tokens}
+  # Must match an "Authorized redirect URI" on the OAuth client exactly.
+  redirect-uri: ${GMAIL_REDIRECT_URI:http://localhost:8080/api/gmail/oauth/callback}
+  # Where to send the browser after connecting.
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  lookback-days: 30
+  # Safety cap so a huge mailbox can't make a fetch run forever.
+  max-messages: 2000
